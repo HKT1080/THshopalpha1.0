@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hiếu Dubai Shop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Hiếu Dubai</div>
+    <div class="right">
+      <div class="balances">Số dư hiện tại: <b id="mainBalance">0</b></div>
+      <div class="auth">
+        <button class="ghost">Đăng nhập</button>
+        <button class="primary">Đăng ký</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- MỤC 1: RANDOM ACC -->
+    <section class="card">
+      <h2>🎲 Random Acc (Giá 0k)</h2>
+      <p class="muted">Chọn 1 trong 10 túi mù để mua. Sau khi xác nhận, hệ thống sẽ cấp tài khoản + mật khẩu ngẫu nhiên cùng skin theo đúng tỷ lệ bên dưới.</p>
+      <details class="prob">
+        <summary>📜 Thông tin & Tỷ lệ skin (bấm để xem)</summary>
+        <ul id="skinInfoList"></ul>
+      </details>
+
+      <div class="bags" id="bags"></div>
+      <div id="accResult" class="result"></div>
+    </section>
+
+    <!-- MỤC 2: VÒNG QUAY ROBUX -->
+    <section class="card">
+      <div class="flex-between">
+        <h2>🎡 Vòng quay Robux</h2>
+        <div>Robux hiện có: <b id="robuxBalance">0</b></div>
+      </div>
+      <div class="wheel-row">
+        <div class="wheel-wrap">
+          <canvas id="robuxWheel" width="420" height="420"></canvas>
+          <div class="pointer">▲</div>
+        </div>
+        <div class="controls">
+          <div>Miễn phí còn: <b id="robuxFree">3</b> lượt</div>
+          <button id="spinRobux" class="primary">Quay</button>
+          <button id="topupRobux" class="ghost">Nạp tiền (10k/lần)</button>
+          <button id="withdrawRobux" class="ghost">Rút Robux</button>
+          <div class="note muted">Sau 3 lượt miễn phí, cần nạp 10k/lần (nút trưng bày).</div>
+          <div id="robuxMsg" class="msg"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MỤC 3: VÒNG QUAY KIM CƯƠNG -->
+    <section class="card">
+      <div class="flex-between">
+        <h2>💎 Vòng quay Kim Cương (Free Fire)</h2>
+        <div>KC hiện có: <b id="kcBalance">0</b></div>
+      </div>
+      <div class="wheel-row">
+        <div class="wheel-wrap">
+          <canvas id="kcWheel" width="420" height="420"></canvas>
+          <div class="pointer">▲</div>
+        </div>
+        <div class="controls">
+          <div>Miễn phí còn: <b id="kcFree">3</b> lượt</div>
+          <button id="spinKC" class="primary">Quay</button>
+          <button id="topupKC" class="ghost">Nạp tiền (10k/lần)</button>
+          <button id="withdrawKC" class="ghost">Rút KC</button>
+          <div class="note muted">Sau 3 lượt miễn phí, cần nạp 10k/lần (nút trưng bày). Tỷ lệ 20,000 KC = 1%.</div>
+          <div id="kcMsg" class="msg"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MỤC 4: CÂU HỎI NHẬN QUÀ -->
+    <section class="card">
+      <h2>❓ Câu hỏi nhận quà (1 lần duy nhất)</h2>
+      <p><b>Messi or Ronaldo?</b></p>
+      <div class="choices">
+        <button class="primary" data-ans="A">A. Messi</button>
+        <button class="primary" data-ans="B">B. Ronaldo</button>
+        <button class="primary" data-ans="C">C. Me</button>
+        <button class="primary" data-ans="D">D. Mbappe</button>
+      </div>
+      <div id="quizMsg" class="msg"></div>
+    </section>
+  </main>
+
+  <footer class="footer">Shop THv3</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
